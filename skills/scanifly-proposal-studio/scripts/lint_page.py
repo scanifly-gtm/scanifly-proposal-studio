@@ -150,6 +150,9 @@ class Linter(HTMLParser):
         self.signatures = {}
         self.tracked_labels = 0
         self.section_nums = 0
+        self.css_tokens = 0
+        self.raw = []
+        self.never_words = []
         self.flagged_contrast = set()
 
     # ----- helpers
@@ -177,9 +180,9 @@ class Linter(HTMLParser):
         if tag == "script":
             self.add("P1", "script", "<script> in page HTML. Template pages should be static markup.")
         if tag == "link" or "@import" in style_text:
-            self.add("P2", "external-css", "External stylesheet or @import. Untested in the renderer; check Custom view and the PDF.")
+            self.add("P1", "external-css", "<link> or @import is removed at render. Custom web fonts can't load; use a font the Proposal Tool loads or the brand fallback.")
         if tag == "iframe":
-            self.add("P2", "iframe", "<iframe> embeds are untested in Present and PDF. Test on a throwaway page.")
+            self.add("P1", "iframe", "<iframe> is removed at render (including 3D embeds). Link to the 3D view instead.")
         if tag == "img":
             src = (a.get("src") or "").lower()
             if any(h in src for h in STOCK_HOSTS):
@@ -190,8 +193,17 @@ class Linter(HTMLParser):
                 self.add("P0", "signed-url", "Image URL looks signed or temporary. It will expire; use a Media Library token.")
 
         # inline token in style attributes
-        for tok in TOKEN.findall(style_text):
-            self.add("P3", "token-in-css", "Token used in CSS. Values over 999 render with commas and break CSS; feed CSS only from helper cells under 1,000.", tok)
+        seen_props = set()
+        for decl in style_text.split(";"):
+            if ":" not in decl:
+                continue
+            prop, val = (x.strip().lower() for x in decl.split(":", 1))
+            if TOKEN.search(val) and not prop.startswith("--"):
+                if prop not in seen_props:
+                    self.add("P1", "css-token-no-default", f"{prop} uses a token with no safe value before it. An unresolved token breaks the rule; write {prop}:0;{prop}:{{{{token}}}}.", val)
+                else:
+                    self.css_tokens += 1
+            seen_props.add(prop)
 
         size = to_px(st.get("font-size"), parent_px)
         color = named_or_hex(st.get("color"))
@@ -272,6 +284,7 @@ class Linter(HTMLParser):
                 break
 
     def handle_data(self, data):
+        self.raw.append(data)
         text = data.strip()
         if not text:
             return
@@ -313,25 +326,32 @@ class Linter(HTMLParser):
         if SECTION_NUM.match(text):
             self.section_nums += 1
 
-        # token units
-        for m in TOKEN.finditer(data):
+
+    # ----- whole-page checks
+    def check_units(self):
+        raw = re.sub(r"\s+", " ", "".join(self.raw))
+        for m in TOKEN.finditer(raw):
             name = m.group(1)
-            before = data[max(0, m.start() - 3):m.start()]
-            after = data[m.end():m.end() + 14].lower()
             leaf = name.split(".")[-1]
             if NOT_MEASURE.search(leaf):
                 continue
+            before = raw[max(0, m.start() - 3):m.start()]
+            after = raw[m.end():m.end() + 14].lower()
+            context = raw[max(0, m.start() - 20):m.end() + 20].strip()
             if MONEY_WORDS.search(leaf) and "$" not in before and not PERCENT_WORDS.search(leaf) and "%" not in after:
-                self.add("P1", "missing-unit", f"{{{{{name}}}}} looks like money but has no $ before it. Tokens render as bare numbers.", data.strip())
+                self.add("P1", "missing-unit", f"{{{{{name}}}}} looks like money but has no $ before it. Tokens render as bare numbers.", context)
             elif ENERGY_WORDS.search(leaf) and "kwh" not in after and "%" not in after:
-                self.add("P2", "missing-unit", f"{{{{{name}}}}} looks like energy but no kWh follows it.", data.strip())
+                self.add("P2", "missing-unit", f"{{{{{name}}}}} looks like energy but no kWh follows it.", context)
             elif SIZE_WORDS.search(leaf) and "kw" not in after:
-                self.add("P2", "missing-unit", f"{{{{{name}}}}} looks like system size but no kW follows it.", data.strip())
+                self.add("P2", "missing-unit", f"{{{{{name}}}}} looks like system size but no kW follows it.", context)
 
-    # ----- whole-page checks
     def finish(self):
+        self.check_units()
         full = " ".join(self.text_chunks)
         low = full.lower()
+        for phrase in self.never_words:
+            if phrase and phrase in low:
+                self.add("P1", "brand-never-word", f"The brand file says never use \"{phrase}\".")
         for phrase in CLICHES:
             if phrase in low:
                 self.add("P2", "cliche", f"Solar or marketing cliché: \"{phrase}\". Say the specific thing instead.")
@@ -359,6 +379,8 @@ class Linter(HTMLParser):
                 self.add("P2", "off-palette", f"Colors outside the brand palette: {', '.join(off[:8])}.")
         elif len(saturated) > 4:
             self.add("P3", "brand-confetti", f"{len(saturated)} distinct saturated colors on one page. Colors need roles.")
+        if self.css_tokens:
+            self.add("P3", "token-in-css", f"{self.css_tokens} tokens feed CSS. Values over 999 render with commas and break CSS; use helper cells under 1,000.")
         if re.search(r"\{\{[^}]*$", full) or "{{ }}" in full:
             self.add("P1", "broken-token", "Unclosed or empty {{ token.")
 
@@ -382,12 +404,20 @@ def palette_from_brand_file(path):
                         f = f.strip().strip("'\"")
                         if f and not f.startswith("["):
                             fonts.append(f)
-    return colors, fonts
+    never = []
+    for line in text.splitlines():
+        if "never use" in line.lower():
+            body = line.split(":", 1)[-1]
+            quoted = re.findall(r'"([^"]+)"', body)
+            items = quoted or [x for x in re.split(r"[,;]", body)]
+            never += [i.strip(" .*[]").lower() for i in items if 2 < len(i.strip(" .*[]")) < 40]
+    return colors, fonts, never
 
 
-def lint_file(path, palette, fonts):
+def lint_file(path, palette, fonts, never=()):
     html = Path(path).read_text(encoding="utf-8", errors="ignore")
     lt = Linter(palette, fonts)
+    lt.never_words = list(never)
     lt.feed(html)
     lt.close()
     lt.finish()
@@ -418,11 +448,13 @@ def main():
     palette = [p.strip() for p in args.palette.split(",") if p.strip()]
     fonts = [f.strip() for f in args.fonts.split(",") if f.strip()]
     if args.brand_file:
-        bp, bf = palette_from_brand_file(args.brand_file)
+        bp, bf, never = palette_from_brand_file(args.brand_file)
         palette += bp
         fonts += bf
+    else:
+        never = []
 
-    results = {f: lint_file(f, palette, fonts) for f in args.files}
+    results = {f: lint_file(f, palette, fonts, never) for f in args.files}
     if args.json:
         print(json.dumps(results, indent=2))
     else:

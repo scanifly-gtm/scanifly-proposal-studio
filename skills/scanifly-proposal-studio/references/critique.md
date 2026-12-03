@@ -6,7 +6,7 @@
 
 - Look at the rendered pages: a PDF, screenshots, or **Active Proposal → Custom → Present** with a representative test proposal. If only HTML is available, say the review is from source and may miss rendering problems.
 - Read the pages in order, once quickly as a homeowner would (about a minute), then slowly.
-- If `scripts/lint_page.py` can run on the page HTML, run it **after** you've formed your own view, so its findings don't steer your judgment. Fold its results into the findings table.
+- If `scripts/lint_page.py` can run on the page HTML, run it **after** you've formed your own view, so its findings don't steer your judgment. If lint already ran during `build`, still read the pages first, then fold its results into the findings table.
 
 ## Score ten proposal heuristics (0 to 4 each)
 

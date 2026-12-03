@@ -12,6 +12,12 @@ TOKEN = re.compile(r"\{\{[A-Za-z_]\w*(?:\.[A-Za-z0-9_]\w*)*\}\}")
 HEX_COLOR = re.compile(r"#[A-Fa-f0-9]{6}")
 
 
+DEFAULT_THEME = {
+    "ink": "#1d2433", "muted": "#4a5260", "grid": "#e3e3e0", "axis": "#8a8f98",
+    "background": "#ffffff", "border": "#e3e3e0", "radius": 0, "font": "Arial, sans-serif",
+}
+
+
 def escape(value):
     return html.escape(str(value), quote=True)
 
@@ -42,7 +48,7 @@ def bar_markup(series, bar, group_name, unit):
     return (
         '<div style="flex:1;min-width:0;position:relative;height:100%">'
         f'<div title="{label}" style="position:absolute;left:0;right:0;'
-        f'bottom:{bottom_css}%;height:{height_css}%;background:{series["color"]}"></div>'
+        f'bottom:0;height:0;bottom:{bottom_css}%;height:{height_css}%;background:{series["color"]}"></div>'
         "</div>"
     )
 
@@ -62,13 +68,18 @@ def build_chart(spec):
     if not series or not groups:
         raise ValueError("Provide at least one series and one group")
 
+    t = dict(DEFAULT_THEME, **spec.get("theme", {}))
+    for key in ("ink", "muted", "grid", "axis", "background", "border"):
+        t[key] = color(t[key])
+    font = escape(t["font"])
+
     grid = []
     for tick in spec["ticks"]:
         grid.append(
             '<div style="position:absolute;left:0;right:0;'
-            f'bottom:{percentage(tick["at"])}%;border-top:1px solid #e0e5e7;height:0">'
+            f'bottom:{percentage(tick["at"])}%;border-top:1px solid {t["grid"]};height:0">'
             '<span style="position:absolute;right:100%;margin-right:7px;'
-            'transform:translateY(-50%);white-space:nowrap;font-size:10px;color:#475569">'
+            f'transform:translateY(-50%);white-space:nowrap;font-size:11px;color:{t["muted"]}">'
             f'{escape(tick["label"])}</span></div>'
         )
 
@@ -99,17 +110,17 @@ def build_chart(spec):
 
     gap = "5px" if len(groups) <= 12 else "2px"
     baseline = percentage(spec.get("zero", 0))
-    return f'''<div role="img" aria-label="{title}" style="width:100%;min-width:0;box-sizing:border-box;padding:13px 16px 11px;background:#f8fafb;border:1px solid #e0e5e7;border-radius:5px;font-family:Arial,sans-serif;color:#24363c">
+    return f'''<div role="img" aria-label="{title}" style="width:100%;min-width:0;box-sizing:border-box;padding:13px 16px 11px;background:{t["background"]};border:1px solid {t["border"]};border-radius:{t["radius"]}px;font-family:{font};color:{t["ink"]}">
   <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:10px">
     <strong style="font-size:15px">{title}</strong>
-    <span style="font-size:10px;white-space:nowrap">{escape(unit)}</span>
+    <span style="font-size:11px;white-space:nowrap">{escape(unit)}</span>
   </div>
-  <div style="position:relative;height:{plot_height}px;margin:0 2px 0 54px;border-left:1px solid #94a3b8">
+  <div style="position:relative;height:{plot_height}px;margin:0 2px 0 54px;border-left:1px solid {t["axis"]}">
     {"".join(grid)}
     <div style="position:absolute;inset:0;display:flex;gap:{gap};padding:0 4px">{"".join(columns)}</div>
-    <div style="position:absolute;left:0;right:0;bottom:{baseline}%;height:0;border-top:1px solid #64748b"></div>
+    <div style="position:absolute;left:0;right:0;bottom:{baseline}%;height:0;border-top:1px solid {t["axis"]}"></div>
   </div>
-  <div style="display:flex;gap:{gap};margin:4px 2px 0 54px;padding:0 4px;font-size:10px;color:#475569">{"".join(labels)}</div>
+  <div style="display:flex;gap:{gap};margin:4px 2px 0 54px;padding:0 4px;font-size:11px;color:{t["muted"]}">{"".join(labels)}</div>
   <div style="display:flex;justify-content:center;gap:16px;margin-top:7px;font-size:11px">{"".join(legend)}</div>
 </div>
 '''

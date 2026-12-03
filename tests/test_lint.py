@@ -33,6 +33,16 @@ class LintTests(unittest.TestCase):
         self.assertNotIn("missing-unit", rules)
         self.assertNotIn("overused-font", rules)
 
+    def test_regressions_from_live_build(self):
+        code, rules, findings = run("regressions.html", "--brand-file", str(FIX / "brand.md"))
+        self.assertEqual(code, 1)
+        self.assertIn("external-css", rules)
+        self.assertIn("iframe", rules)
+        self.assertIn("brand-never-word", rules)
+        no_default = [f for f in findings if f["rule"] == "css-token-no-default"]
+        self.assertEqual(len(no_default), 1, no_default)  # only the bar without a default
+        self.assertNotIn("missing-unit", rules)  # unit sits in the next span
+
 
 if __name__ == "__main__":
     unittest.main()

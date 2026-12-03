@@ -2,12 +2,13 @@
 
 Read this before writing or editing page HTML. Build to it without announcing the checklist. The brand file overrides anything here except the bans in [anti-patterns](anti-patterns.md). The floor holds the mechanics. It never picks the direction.
 
-Sizes are px on the Template Builder canvas. A portrait HTML block is about 758 px wide for an 8.5 in page, so 1 pt is roughly 1.2 px. Check the actual canvas width in your account before fixing a layout to it.
+Sizes are px on the Template Builder canvas. A portrait HTML block is about 758 px wide and clips at about 1,000 px tall, inside a fixed 20 px white page frame. 1 pt is roughly 1.2 px.
 
 ## Page
 
 - **One dominant element per page.** Blur your eyes (the squint test). You should still find the focal element, then the headline, then the groups. If three things compete, demote two.
 - **Margins and frame are the same on every page.** Header, footer, logo size, and page number sit in the same place throughout. Section openers may break the frame on purpose, all of them the same way.
+- **Design inside the frame.** Every page has a white 20 px border, so a cover can't bleed to the paper edge. Make the border part of the design (a framed cover) rather than fighting it.
 - **Nothing clips, nothing hangs.** The last line of every page is fully visible in Present and in the PDF. A table that doesn't fit gets fewer rows, a smaller but legal size, or its own page. Never let it run off the edge.
 - **Page breaks are logical.** A chart and its caption stay together. A table's header stays with its first rows. No page ends on a heading.
 - **Every page has a reason to exist.** If its question is answered on another page, merge them.
@@ -16,7 +17,7 @@ Sizes are px on the Template Builder canvas. A portrait HTML block is about 758 
 
 - **Sizes:** body 13 to 15 px. Small text and captions 11 px minimum. Legal footnotes 10 px minimum, never smaller to make something fit.
 - **Scale:** each step up the hierarchy is at least 1.25 times the one below. Use weight and space as well as size. If the section label and the body text look nearly the same, the hierarchy is flat.
-- **Families:** two at most, normally the brand's display and body faces. Numbers can share the body face.
+- **Families:** two at most. Custom web fonts don't load in Scanifly, so use fonts the tool already loads or the brand's fallback, recorded in the brand file.
 - **Measure:** body text 50 to 75 characters per line. A full-width paragraph across a portrait page is too long. Use a column.
 - **Leading:** body line-height 1.4 to 1.6. Headlines 1.05 to 1.2. Light text on a dark field gets a little more leading and one step more weight.
 - **Tracking:** headlines no tighter than -0.03em. Body at 0. Uppercase labels may open up to 0.06em, and use them sparingly.
@@ -44,6 +45,7 @@ Sizes are px on the Template Builder canvas. A portrait HTML block is about 758 
 
 - **The design image leads.** Use the live Scanifly design image token on the cover or page two. Keep the roof edges and arrays inside the crop.
 - **Resolution:** a full-width print image needs about 1,600 px of width to stay sharp. Check the PDF, not just the builder.
+- **Missing images fall back to a panel.** Put the design image over a panel carrying "Roof layout pending your final design" so a missing image never shows a broken-image icon. See [build in Scanifly](build-in-scanifly.md#renderer-rules).
 - **Label what isn't this house.** A portfolio photo or product image that could be mistaken for the customer's home gets a caption.
 - **No text over busy photos.** Put text on a solid field next to the image, or on a calm area of the photo with contrast checked.
 
@@ -51,6 +53,7 @@ Sizes are px on the Template Builder canvas. A portrait HTML block is about 758 
 
 - **Every chart answers one question** written as its title or headline. It has a unit, a period, and labeled series.
 - **One scale** for series compared in the same chart. Bars start at zero.
+- **Safe defaults for tokens in CSS:** `height:0;height:{{t}}%`, so a missing value draws nothing instead of a full bar.
 - **Direct labels** on bars or line ends where there's room. A legend only when labels won't fit, placed next to the chart.
 - **Tables:** hairline rules or zebra tint, not both, and not a box around every cell. Header row distinct by weight. Comparable options in aligned columns with the same row order.
 - **Native chart limits:** native Scanifly charts may label a dollar series as kWh. Use an HTML chart (see `scripts/generate_chart.py`) when the unit matters.

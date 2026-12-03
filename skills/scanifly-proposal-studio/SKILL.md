@@ -29,7 +29,7 @@ Three principles run through every command:
 | | `document` | Write `proposal-brand.md` from an existing Scanifly template that already looks right | [brand intake](references/teach.md#document-an-existing-template) |
 | Plan | `shape` | Plan the pages around the homeowner's decision. Writes a page plan, no building | [shape](references/shape.md), [page patterns](references/page-patterns.md), [chart patterns](references/chart-patterns.md) |
 | | `explore` | Two or three distinct cover or page concepts drawn from this company's world | [explore](references/explore.md) |
-| Build | `build` | Create the template, variables, and tables in Scanifly and verify them | [build in Scanifly](references/build-in-scanifly.md) plus the tool references below |
+| Build | `build` | Preflight the account, then create the template, variables, and tables in Scanifly and verify them | [build in Scanifly](references/build-in-scanifly.md); the tool references below only when you need tables, pricing, or troubleshooting |
 | Evaluate | `critique` | Scored design review with personas and priority fixes | [critique](references/critique.md) |
 | | `audit` | Technical check: numbers, tokens, fallbacks, print, contrast, brand fidelity | [audit](references/audit.md) |
 | Refine | `polish` | Final pass inside the current design. Never a hidden redesign | [refine](references/refine.md#polish) |
@@ -74,9 +74,7 @@ Typical sequences:
 
 ## Scanifly tool references
 
-These cover the Proposal Tool itself. Read the one the task needs.
-
-- [Build in Scanifly](references/build-in-scanifly.md): Template Builder steps, what the renderer does to your HTML, driving the tool from Claude in Chrome, and verification.
+[Build in Scanifly](references/build-in-scanifly.md) is the checklist for every build: preflight, verified UI facts, renderer rules, variable paths, Chrome automation, and verification. The rest are longer field notes. Open one only when the task needs it:
 - [Proposal Tool map](references/proposal-tool.md): navigation, save scopes, presets, portability, and freeze recovery.
 - [Settings and libraries](references/settings-and-libraries.md): utilities, financing, equipment, line item visibility, branding, Media Library, PDF content pages.
 - [Variable and pricing workflows](references/variable-workflows.md): custom inputs, formulas, adders, incentives, import rules.
@@ -85,8 +83,8 @@ These cover the Proposal Tool itself. Read the one the task needs.
 
 ## Scripts
 
-- `scripts/lint_page.py page.html [--brand-file proposal-brand.md]`: flags renderer breakers (SVG, `<style>` blocks), tiny text, low contrast, gray text on color, missing units on tokens, off-brand colors, and the visual and copy tells in the anti-pattern list. Run it on every page's HTML before pasting into Scanifly, and treat P0 and P1 findings as blockers.
-- `scripts/generate_chart.py spec.json`: builds a div-based bar chart (the renderer strips SVG) from literal values or table tokens.
+- `scripts/lint_page.py page.html [--brand-file proposal-brand.md]`: flags renderer breakers (SVG, `<style>`, font links, iframes), tokens in CSS without a safe default, tiny text, low contrast, gray text on color, missing units on tokens, off-brand colors, the brand file's "words we never use", and the visual and copy tells in the anti-pattern list. Run it on every page's HTML before pasting into Scanifly, and treat P0 and P1 findings as blockers.
+- `scripts/generate_chart.py spec.json`: builds a div-based bar chart (the renderer strips SVG) from literal values or table tokens. Set the series, axis, label, and grid colors from the brand file in the spec.
 - `scripts/forecast_example.py`: a synthetic 30-year cash and loan model for independent number checks.
 
 Run scripts with `python3` from this skill folder. If you can't run code in this environment, apply the same checks by reading the HTML against [craft floor](references/craft-floor.md) and [anti-patterns](references/anti-patterns.md).

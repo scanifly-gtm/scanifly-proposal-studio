@@ -55,7 +55,7 @@ Headline rules:
 
 ## 4. Decide the data
 
-For every number and chart, write the source, the period, the unit, and the fallback. Use [chart patterns](chart-patterns.md) to pick the visual from the question. Flag anything that needs a new variable or table so `build` can plan it. If the user wants a figure Scanifly can't produce (lifetime savings past the report horizon, a seasonal tariff), say so in the plan and propose either a labeled estimate built in a table or a different figure.
+For every number and chart, write the source, the period, the unit, and the fallback. Mark each variable path "verify in build": `build` confirms it in **Insert Variable** before writing HTML, because paths differ between accounts. Use [chart patterns](chart-patterns.md) to pick the visual from the question. Flag anything that needs a new variable or table so `build` can plan it. If the user wants a figure Scanifly can't produce (lifetime savings past the report horizon, a seasonal tariff), say so in the plan and propose either a labeled estimate built in a table or a different figure.
 
 ## 5. Confirm
 

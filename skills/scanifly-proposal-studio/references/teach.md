@@ -54,7 +54,7 @@ Check contrast for every text role on every background it will sit on: 4.5:1 for
 
 ## 4. Type
 
-- Record the brand's display and body fonts. Record a fallback stack for each, because the Scanifly renderer may not load a custom web font. Test it in step 6.
+- Record the brand's display and body fonts, and a fallback for each. **The Scanifly renderer can't load custom web fonts.** Only fonts the Proposal Tool already loads render (Public Sans and Lato confirmed). Plan on the brand's own fallback (usually Arial or Helvetica) for anything else, and say so in the brand file. Weight, size, and spacing carry the identity when the typeface can't.
 - Pick the numbers treatment: tabular figures, right-aligned in tables, the same font as body unless the brand has a specific numeral style.
 - Write the size scale in px for the Template Builder canvas (about 758 px wide for a portrait page). Starting point: display 36 to 56, page headline 26 to 32, section 17 to 20, body 13 to 15, small and captions 11 to 12, legal footnotes never under 10.
 - If the brand uses one of the over-used fonts listed in [anti-patterns](anti-patterns.md#type), keep it. The brand wins. Make the hierarchy distinctive with weight, size, and spacing instead.
@@ -65,9 +65,9 @@ Check contrast for every text role on every background it will sit on: 4.5:1 for
 - **Page frame:** margins, where the logo sits and how big, header and footer content, page numbers with section names, and whether section openers get a full color field.
 - **Shape and depth:** corner radius (one value), and whether groups are separated by space, hairline rules, or tinted fields. Pick one elevation method. Most proposals need no shadows at all.
 
-## 6. Test what the renderer does with the brand
+## 6. Renderer check happens in build
 
-If the user is signed in to Scanifly, build one throwaway page on a copied template (see [build in Scanifly](build-in-scanifly.md)) with: the brand fonts in an inline `font-family`, each brand color as text and as a background, the logo from the Media Library, and one live token. Check it in **Active Proposal → Custom** and in the PDF. Record in the brand file which fonts loaded, the logo token, and any color that printed differently. Delete the throwaway page.
+Don't build anything in Scanifly during `teach`. The first step of `build` tests the fonts, colors, and logo on the template's first page and writes the results back into this file.
 
 ## 7. Write named rules
 

@@ -48,4 +48,5 @@ Full instructions and source: [github.com/scanifly-gtm/scanifly-proposal-studio]
 
 - Claude never makes up reviews, testimonials, install counts, or savings numbers. Figures come from your Scanifly proposal and Reports.
 - Test with a saved test proposal, not a live customer's.
+- Scanifly templates can't load custom web fonts. If your brand font isn't available, Claude uses the fallback from your brand guide (often Arial) and keeps your look through color, size, and spacing.
 - Prefer to have us do it? We'll build your dream proposal in Scanifly for free. Contact your account manager.

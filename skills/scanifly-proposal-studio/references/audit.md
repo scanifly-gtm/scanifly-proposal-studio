@@ -4,7 +4,7 @@
 
 ## Set up
 
-1. Name the template, the preset, and the test proposal you're checking. Use at least two test proposals when available: one complete (all financing options, monthly usage, design image) and one sparse (cash only, annual usage only, or a different design).
+1. Name the template, the preset, and the test proposal you're checking. Use at least two test proposals when available: one complete (all financing options, monthly usage, design image) and one sparse (cash only, annual usage only, or a different design). If no saved proposal exists, **Active Proposal → Custom** renders with the tool's built-in sample data: audit with that, and label every figure you checked only against sample data.
 2. Open **Active Proposal → Custom**, select the template, and read the missing-variable warning if one appears.
 3. Run `scripts/lint_page.py` on each page's HTML when you can get it (see [build in Scanifly](build-in-scanifly.md#read-page-html)).
 
