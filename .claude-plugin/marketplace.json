@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "scanifly-proposal-studio",
+  "owner": { "name": "Scanifly" },
+  "metadata": { "description": "Scanifly Proposal Studio: build branded solar proposals in Scanifly with a design floor and anti-pattern checks." },
+  "plugins": [
+    {
+      "name": "scanifly-proposal-studio",
+      "description": "1 skill with commands (teach, shape, explore, build, critique, audit, polish and more), a page lint script, and a proposal subagent.",
+      "version": "0.1.0",
+      "source": "./",
+      "category": "design",
+      "homepage": "https://github.com/scanifly-gtm/scanifly-proposal-studio",
+      "tags": ["solar", "proposals", "design", "scanifly"]
+    }
+  ]
+}

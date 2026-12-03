@@ -1,0 +1,10 @@
+{
+  "name": "scanifly-proposal-studio",
+  "version": "0.1.0",
+  "description": "Design, build, review, and polish branded solar proposals in the Scanifly Proposal Tool, without the generic AI-proposal look.",
+  "author": { "name": "Scanifly" },
+  "homepage": "https://github.com/scanifly-gtm/scanifly-proposal-studio",
+  "repository": "https://github.com/scanifly-gtm/scanifly-proposal-studio",
+  "license": "Apache-2.0",
+  "keywords": ["scanifly", "solar", "proposals", "design", "template-builder"]
+}

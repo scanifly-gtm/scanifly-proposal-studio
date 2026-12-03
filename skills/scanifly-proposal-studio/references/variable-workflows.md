@@ -1,0 +1,52 @@
+# Variable and pricing workflows
+
+> Field notes from building and testing templates in the Scanifly Proposal Tool. Menu labels, limits, and renderer behavior can differ by account and release. When something here doesn't match what you see, trust the screen and tell the user.
+
+Use the existing **Variables** catalog before creating a field. Search by path or label, inspect the source and current proposal value, and use the copy control. Use **All** to locate built-in paths, **Custom (Formula)** for deterministic scalar outputs, **Tables** for repeated rows and schedules, **AI** for narrative, and **Input** for proposal-specific values. **Adders**, **Incentives**, and **Import Adders** feed native pricing when the relevant items apply in Editor. Check the [table and formula reference](formulas-and-tables.md) for syntax and financial model details.
+
+## Choose how a cost enters the proposal
+
+| Request | Use | Verify |
+| --- | --- | --- |
+| Quote a named inverter, optimizer, battery, disconnect, or other component with a count | **Equipment → Inverters/Optimizers** or **Other BOS**, then select the component and quantity in Editor. Use a zero unit cost when the component is already included in base or package pricing. | Check the equipment list and the incremental quantity × unit cost in Cost Breakdown. |
+| Offer a repeatable service or package the salesperson can select | Define a **Project Adder** in Variables → Adders. Use flat for one job amount, per-watt for DC system size, or percentage for a proportional cost. The standard selectable adder form has a price and no quantity field. | Test selected and unselected, and verify the percentage basis when other equipment, adders, mounting charges or discounts apply. |
+| Apply one site-specific charge or discount | Use **One-Off Adder / Discount** in Editor. Check Project Builder Section Visibility if the control is absent. | Verify sign, applied amount, and effective gross total on the saved proposal. |
+| Let the salesperson count a non-equipment item | Use a Number Input for quantity and a deterministic Formula or Table for quantity × price. If the quote must change native totals and the quantity is solely salesperson-entered, apply the computed amount through an available native pricing input such as a one-off adder, or use a priced BOS item when it accurately describes the item. An import rule is a candidate only when the quantity is available at its evaluation point. | Try zero, one, and several units. When using a manual one-off, reconcile the amount after every count change and after reopening the draft. Check that a previous charge clears at zero and that the current amount reaches pricing, financing, and incentives once. |
+| Automatically charge when a design meets a rule | Use **Import Adders** with a design or other variable that exists at import. Use a simple predicate for thresholds or a formula for derivation and multi-field logic. | Test below, at, and above the threshold on appropriate designs. Check Sync Design or re-import behavior before expecting an already-saved proposal to update. |
+| Apply a rebate or credit | Define an **Incentive**, then select it in Editor. Specify the amount or rate, cap where offered, and whether it applies at signing or in a later year. | At signing changes initial cash or financing principal. A future incentive belongs in that year's cash flow. The tested form states that lease/PPA ignores incentives. Check amounts and visibility independently. |
+| Show a cost estimate or metric outside native pricing | Use a **Custom (Formula)** result for one value or a **Table** for line items and scenarios. Bind the approved result to the template or export. | Check the display and document which totals the custom calculation feeds. A formula or table does not itself create a native charge. |
+
+To diagnose a discrepancy, compare raw base cost, equipment cost, ground-mount cost, selected adder costs, requested and applied discounts, gross cost, incentives, and net cost in that order. The Variables descriptions indicate that the percentage-adder base uses raw base plus positive non-percentage adders, while gross pricing also includes equipment and ground mount. Confirm the formula shown on the target build. Hidden adder amounts may be rolled into a displayed base-cost figure. Use the visible-only adder list or HTML table when the customer should see only selected line-item detail, and compare the result with Editor and Reports.
+
+## Inputs and rule values
+
+- **Variables → Input** combines built-in inputs with user-defined inputs. **Input Variable Categories** controls grouping in Editor. For a new field, give it a stable variable name, a salesperson-facing display label, a category, and a description with units or valid choices. Set a default and requiredness when appropriate. Refer to it as `input.variableName` in formulas and `{{input.variableName}}` in templates.
+- Use **Text Input** for open-ended notes and **Number Input** for quantities, prices, and percentages. Use **Dropdown** for one controlled choice and **Multiselect** for multiple choices. Option forms ask for a value and a label. Use stable option values for rules and confirm the current project value after selection. Inspect the multiselect result before using it in a condition. Test blank, zero, default, and edited behavior where meaningful.
+- For **Custom (Formula)**, enter a leading `=`, exact variable paths, and quoted strings for comparisons. Use `IF` to guard zero denominators or provide a controlled fallback. Keep numerical rounding separate from unit and display formatting. Use **Preview Value** if shown, or check **Current Project Value** and the destination render. The template token is `{{variableName}}`. Renaming a variable can affect downstream formulas, tables, conditions, templates, and exports.
+- For **Tables**, use a single named cell as a reusable scalar, a column as a chart series or formula range, and `tableName.rows` as a native Table block source. Preserve header settings and verify named cells after pasting or resizing. Several forecast tables can share native checkpoints, such as utility bills and financing principal. Run a dependency from inputs to calculations to display helpers so the same figure stays consistent.
+- For **AI Variables**, pick a supplied use case or write a narrow prompt for an introduction, savings explanation, or equipment summary. Use `{{ai.variableName}}` in the template. AI variables evaluate top to bottom. Check availability in **APIs and Credentials**, preview the text with a representative proposal, and check every quoted number against its verified inputs. Use formulas and tables for eligibility, totals, pricing and forecasts.
+
+## Import Adder configuration
+
+1. Use **Variables → Import Adders → New Import Adder**. Give the rule a descriptive name and include its pricing units in the description.
+2. Choose **Simple** for a single variable, operator, and comparison value. Choose **Formula** when the logic uses multiple inputs or returns a dynamic amount. Use **Show Variable Reference** to confirm which fields are present in the target draft.
+3. Pick **Fixed** for a literal amount or rate, **Formula Output** to use the condition formula's numeric result as the cost, or **Variable** to enter a separate cost formula. Match the unit to the intended calculation. If the result is already in dollars, use a flat dollar amount. For a formula-output rule, check how the false or zero result is handled by the current build. Keep the rule independent of totals that the adder itself changes.
+4. Save the isolated preset and use a matching and a nonmatching import. Inspect **Editor → Import Adders**, Cost Breakdown and Reports. Check for double application on re-import and for overlap with a project adder or equipment package. If a manual field changes after import, verify whether Sync Design is required and whether it preserves that field before adopting the rule.
+
+In testing, a flat Formula Output rule `=IF(calculations.actualSystemSizeKw > 22, ROUND(calculations.actualSystemSizeKw * 10, 2), 0)` evaluated to $230.40 at 23.04 kW. A strict greater-than rule at the exact rounded threshold returned $0 and showed **Not Applicable**. Switching to the test preset recalculated the rules, and **Sync Design** kept one applied charge. The matching rule appeared as **Auto** in Editor and flowed into the gross total and loan payment.
+
+## Verification cases
+
+Use representative existing fixtures when available. A saved demo copy supports scenario changes without editing its source. Save test configurations under clearly labeled test names when persistence is part of the test.
+
+| Change | Checks |
+| --- | --- |
+| Utility or financial assumption | Compare the active utility, fee, and inflation in Reports. Check Year 1 and a later year, and the affected financing option. Include a tier boundary or season when applicable. |
+| One-off, quantity, or display toggle | Record the original gross and net price. Apply a known amount, then change its display visibility and compare gross/net, native cost breakdown, and the customer-facing output. |
+| Automatic rule or conditional PDF | Exercise true, false, exact boundary, and missing input cases as applicable. Use the actual import for pricing rules and the assembled proposal for PDF inclusion. |
+| Chart, table, or export | Check the first and last observations, one interior observation, and totals, units, ordering, and missing values. Compare a native output to a hand calculation where inputs match. |
+| Template reuse | Open a proposal with the intended preset and another with a missing input, different financing mode, or missing asset. Read the missing-variable warning, inspect Present, and reopen the saved result. |
+
+An audit template rendered inputs, financing modes, equipment, tables, and media for troubleshooting. In a separate test draft, a numeric input, named table cell, native table, and HTML charge chart all changed from $375 at quantity three to $0 at quantity zero. The separate $375 one-off line still affected the native price. Reopening the draft confirmed persistence after restoring quantity three.
+
+When reconciling a cumulative series, inspect where the model rounds. The existing 25-year production table matched a sum of rounded annual rows. Rounding the total of the full-precision annual values produced a different result.

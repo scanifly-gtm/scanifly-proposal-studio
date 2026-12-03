@@ -1,0 +1,102 @@
+{
+  "title": "Monthly production and consumption",
+  "unit": "kWh",
+  "plotHeight": 180,
+  "ticks": [
+    {"at": 0, "label": "0"},
+    {"at": 25, "label": "{{energyChart.H2}}"},
+    {"at": 50, "label": "{{energyChart.H3}}"},
+    {"at": 75, "label": "{{energyChart.H4}}"},
+    {"at": 100, "label": "{{energyChart.H5}}"}
+  ],
+  "series": [
+    {"label": "Production", "color": "#168b80"},
+    {"label": "Consumption", "color": "#666d73"}
+  ],
+  "groups": [
+    {
+      "name": "Jan",
+      "bars": [
+        {"value": "{{energyChart.B2}}", "height": "{{energyChart.D2}}"},
+        {"value": "{{energyChart.C2}}", "height": "{{energyChart.E2}}"}
+      ]
+    },
+    {
+      "name": "Feb",
+      "bars": [
+        {"value": "{{energyChart.B3}}", "height": "{{energyChart.D3}}"},
+        {"value": "{{energyChart.C3}}", "height": "{{energyChart.E3}}"}
+      ]
+    },
+    {
+      "name": "Mar",
+      "bars": [
+        {"value": "{{energyChart.B4}}", "height": "{{energyChart.D4}}"},
+        {"value": "{{energyChart.C4}}", "height": "{{energyChart.E4}}"}
+      ]
+    },
+    {
+      "name": "Apr",
+      "bars": [
+        {"value": "{{energyChart.B5}}", "height": "{{energyChart.D5}}"},
+        {"value": "{{energyChart.C5}}", "height": "{{energyChart.E5}}"}
+      ]
+    },
+    {
+      "name": "May",
+      "bars": [
+        {"value": "{{energyChart.B6}}", "height": "{{energyChart.D6}}"},
+        {"value": "{{energyChart.C6}}", "height": "{{energyChart.E6}}"}
+      ]
+    },
+    {
+      "name": "Jun",
+      "bars": [
+        {"value": "{{energyChart.B7}}", "height": "{{energyChart.D7}}"},
+        {"value": "{{energyChart.C7}}", "height": "{{energyChart.E7}}"}
+      ]
+    },
+    {
+      "name": "Jul",
+      "bars": [
+        {"value": "{{energyChart.B8}}", "height": "{{energyChart.D8}}"},
+        {"value": "{{energyChart.C8}}", "height": "{{energyChart.E8}}"}
+      ]
+    },
+    {
+      "name": "Aug",
+      "bars": [
+        {"value": "{{energyChart.B9}}", "height": "{{energyChart.D9}}"},
+        {"value": "{{energyChart.C9}}", "height": "{{energyChart.E9}}"}
+      ]
+    },
+    {
+      "name": "Sep",
+      "bars": [
+        {"value": "{{energyChart.B10}}", "height": "{{energyChart.D10}}"},
+        {"value": "{{energyChart.C10}}", "height": "{{energyChart.E10}}"}
+      ]
+    },
+    {
+      "name": "Oct",
+      "bars": [
+        {"value": "{{energyChart.B11}}", "height": "{{energyChart.D11}}"},
+        {"value": "{{energyChart.C11}}", "height": "{{energyChart.E11}}"}
+      ]
+    },
+    {
+      "name": "Nov",
+      "bars": [
+        {"value": "{{energyChart.B12}}", "height": "{{energyChart.D12}}"},
+        {"value": "{{energyChart.C12}}", "height": "{{energyChart.E12}}"}
+      ]
+    },
+    {
+      "name": "Dec",
+      "bars": [
+        {"value": "{{energyChart.B13}}", "height": "{{energyChart.D13}}"},
+        {"value": "{{energyChart.C13}}", "height": "{{energyChart.E13}}"}
+      ]
+    }
+  ]
+}

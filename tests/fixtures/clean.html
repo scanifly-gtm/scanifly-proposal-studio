@@ -1,0 +1,11 @@
+<div style="font-family:Archivo,Arial,sans-serif;background:#fbfaf7;color:#1d2433;padding:40px 48px">
+  <h1 style="font-size:34px;line-height:1.1;color:#1f4fa3;margin:0 0 12px">Your first-year electric bill, with and without solar</h1>
+  <p style="font-size:14px;line-height:1.5;max-width:520px;margin:0 0 24px">The with-solar estimate still includes your utility's monthly service fee.</p>
+  <table style="font-size:14px;font-variant-numeric:tabular-nums;border-collapse:collapse">
+    <tr><td style="padding:6px 16px 6px 0">Without solar</td><td style="text-align:right">${{billCompare.B2}}</td></tr>
+    <tr><td style="padding:6px 16px 6px 0">With solar</td><td style="text-align:right">${{billCompare.B5}}</td></tr>
+    <tr><td style="padding:6px 16px 6px 0">Year-one production</td><td style="text-align:right">{{project.importedDesignData.estimatedProduction}} kWh</td></tr>
+    <tr><td style="padding:6px 16px 6px 0">System size</td><td style="text-align:right">{{calculations.actualSystemSizeKw}} kW</td></tr>
+  </table>
+  <p style="font-size:11px;line-height:1.4;color:#1d2433;margin-top:24px">Estimates are based on your utility's current rates and your design's modeled production. Actual results vary.</p>
+</div>
