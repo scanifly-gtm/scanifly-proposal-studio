@@ -21,7 +21,7 @@ See [Variable and pricing workflows](variable-workflows.md) when a result must a
 
 1. Create or open the table. Enable **Row 1 is a header** when that row provides labels for the destination chart or native Table block. Some existing models store year-zero values in row 1. Inspect the formulas and consumers before switching the setting. A prior editor version allowed up to 480 rows and 26 columns per table. Check the active limit before building a longer schedule.
 2. For a rectangular update, click the target cell, confirm the address in **Contents of …**, and paste the TSV with the grid focused. If sending the paste shortcut to the cell times out, target the focusable grid region while the cell remains selected. For a single cell, edit **Contents of …** and press Enter. Resize with **Apply size** when that control appears. Use the existing table's formula source or an exported backup when preserving formulas outside the target area matters.
-3. Select a range including its first formula row, then use **Fill down** to copy relative references. A fixed reference such as `$B$1` stays fixed. Press Enter or **Save name** in the cell name field. Verify the token under **Named cells**.
+3. Select a range including its first formula row, then use **Fill down** to copy relative references. A fixed reference such as `$B$1` stays fixed. Press Enter or **Save name** in the cell name field. Verify the token under **Named cells**. Naming is optional: any cell address works as a token (`{{kpEnergy.H2}}`), and the table's **Using this table** panel lists them.
 4. Set column formats such as integer, currency, percent, or kWh as needed. Check the first, middle, and final rows, sign changes, and any `#ERROR` values. Confirm formatting in the destination. In an audit page, a table cell displayed as kWh in the grid resolved as a plain numerical value in raw HTML. Put units in visible labels and use chart helper cells that resolve to plain numbers for CSS percentages.
 
 Verified examples from the tested editor builds:
@@ -64,6 +64,16 @@ Compare the year-one snapshot, energy charges, service fees, and net metering cr
 | B6 | `=ROUND(B2-B5,2)` | Utility bill savings or increase, with sign preserved |
 
 Bind the customer-facing bill to the reconciled result for the selected tariff and option. Apply export credits once. Compare the native report’s components if a different option includes a solar payment. The report’s total cost or modeled cash flow can also incorporate payments or incentives, so use those figures for the appropriate financing comparison. A display headline can use the sign of B6 to choose between savings and an increase. Confirm the result and the currency format in Present.
+
+**The with-solar bill can be negative** when the export credit is larger than the charges (offset near or over 100%). Reports then shows something like "TOTAL COST (WITH SOLAR) $-29.76". Don't bind the signed cell as money. Add display helpers:
+
+| Cell | Formula | Use |
+| --- | --- | --- |
+| B7 | `=MAX(B5,0-B5)` | The amount to display, always positive |
+| B8 | `=IF(B5<0,"credit","bill")` | Drives the wording through `if(style())` |
+| B9 | `=MAX(B5,0)` | Bar width basis, never negative |
+
+On the page, set `--sign:{{table.B8}}` on a wrapper and show "−$B7 credit" or "$B7" with `if(style(--sign: credit))`. Round display cells in the table (`ROUND(x,0)`) and compute differences from the rounded cells so the page adds up: the block's **Round to whole numbers** checkbox doesn't touch table cells, and a 2-decimal cell like 1293.60 renders as `1,293.6`.
 
 ### Configure and verify tiered utility profiles
 

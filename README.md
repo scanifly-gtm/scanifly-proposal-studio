@@ -71,6 +71,10 @@ In Claude Code you can also type the command directly: `/scanifly-proposal-studi
 - Invent testimonials, review scores, install counts, certifications, or savings figures. Every number comes from your proposal, a Scanifly report, or an assumption written next to it.
 - Show or save your Scanifly session details.
 
+## See a full example
+
+[examples/kestrel-and-pine](examples/kestrel-and-pine) shows every step for a made-up installer: the brand file, the page plan, the seven pages, the helper tables, and the audit (18/20 against two test proposals).
+
 ## Check a page yourself
 
 The skill includes a page checker you can run on any template HTML:

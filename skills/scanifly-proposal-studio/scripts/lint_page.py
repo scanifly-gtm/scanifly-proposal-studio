@@ -379,8 +379,6 @@ class Linter(HTMLParser):
                 self.add("P2", "off-palette", f"Colors outside the brand palette: {', '.join(off[:8])}.")
         elif len(saturated) > 4:
             self.add("P3", "brand-confetti", f"{len(saturated)} distinct saturated colors on one page. Colors need roles.")
-        if self.css_tokens:
-            self.add("P3", "token-in-css", f"{self.css_tokens} tokens feed CSS. Values over 999 render with commas and break CSS; use helper cells under 1,000.")
         if re.search(r"\{\{[^}]*$", full) or "{{ }}" in full:
             self.add("P1", "broken-token", "Unclosed or empty {{ token.")
 

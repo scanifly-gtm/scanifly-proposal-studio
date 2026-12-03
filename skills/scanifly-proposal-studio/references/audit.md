@@ -26,7 +26,7 @@
 ### 3. Print and Present
 - Page count matches the plan. Step through every page in Present.
 - Last line of every page visible; no clipped tables or charts.
-- Export the PDF if possible and check image sharpness, font loading, and page breaks.
+- Export once with **Save PDF to Portal** (it attaches a new PDF to the project each click) and check page breaks, the frame, image sharpness, and that fonts look as they did on screen. That PDF is images only, with no selectable text. The browser-print PDF needs the user to run **Print / Save PDF** themselves.
 - Print preview in grayscale: can chart series and highlighted options still be told apart?
 
 ### 4. Readability

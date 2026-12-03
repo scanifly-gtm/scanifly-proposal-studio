@@ -7,7 +7,7 @@
     {
       "name": "scanifly-proposal-studio",
       "description": "1 skill with commands (teach, shape, explore, build, critique, audit, polish and more), a page lint script, and a proposal subagent.",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source": "./",
       "category": "design",
       "homepage": "https://github.com/scanifly-gtm/scanifly-proposal-studio",

@@ -1,0 +1,14 @@
+Month	Production kWh	Use kWh	Prod bar %	Use bar %			Axis kWh
+Jan	=project.importedDesignData.monthlyProduction[0]	=customer.monthlyUsage[0]	=ROUND(B2/$H$5*100,1)	=ROUND(C2/$H$5*100,1)			=ROUND($H$5*0.25,0)
+Feb	=project.importedDesignData.monthlyProduction[1]	=customer.monthlyUsage[1]	=ROUND(B3/$H$5*100,1)	=ROUND(C3/$H$5*100,1)			=ROUND($H$5*0.5,0)
+Mar	=project.importedDesignData.monthlyProduction[2]	=customer.monthlyUsage[2]	=ROUND(B4/$H$5*100,1)	=ROUND(C4/$H$5*100,1)			=ROUND($H$5*0.75,0)
+Apr	=project.importedDesignData.monthlyProduction[3]	=customer.monthlyUsage[3]	=ROUND(B5/$H$5*100,1)	=ROUND(C5/$H$5*100,1)			=ROUND(MAX(B2,B3,B4,B5,B6,B7,B8,B9,B10,B11,B12,B13,C2,C3,C4,C5,C6,C7,C8,C9,C10,C11,C12,C13,1)/100+0.5,0)*100
+May	=project.importedDesignData.monthlyProduction[4]	=customer.monthlyUsage[4]	=ROUND(B6/$H$5*100,1)	=ROUND(C6/$H$5*100,1)			
+Jun	=project.importedDesignData.monthlyProduction[5]	=customer.monthlyUsage[5]	=ROUND(B7/$H$5*100,1)	=ROUND(C7/$H$5*100,1)			
+Jul	=project.importedDesignData.monthlyProduction[6]	=customer.monthlyUsage[6]	=ROUND(B8/$H$5*100,1)	=ROUND(C8/$H$5*100,1)			
+Aug	=project.importedDesignData.monthlyProduction[7]	=customer.monthlyUsage[7]	=ROUND(B9/$H$5*100,1)	=ROUND(C9/$H$5*100,1)			
+Sep	=project.importedDesignData.monthlyProduction[8]	=customer.monthlyUsage[8]	=ROUND(B10/$H$5*100,1)	=ROUND(C10/$H$5*100,1)			
+Oct	=project.importedDesignData.monthlyProduction[9]	=customer.monthlyUsage[9]	=ROUND(B11/$H$5*100,1)	=ROUND(C11/$H$5*100,1)			
+Nov	=project.importedDesignData.monthlyProduction[10]	=customer.monthlyUsage[10]	=ROUND(B12/$H$5*100,1)	=ROUND(C12/$H$5*100,1)			
+Dec	=project.importedDesignData.monthlyProduction[11]	=customer.monthlyUsage[11]	=ROUND(B13/$H$5*100,1)	=ROUND(C13/$H$5*100,1)			
+Year	=ROUND(SUM(B2:B13),0)	=SUM(C2:C13)					

@@ -6,7 +6,7 @@
 
 Before building anything, confirm in one line with the user:
 
-1. **The right company is loaded.** The Proposal Tool shows the company you're signed in as. Check **Global Settings → Company Details** shows the user's company. If it shows another company, stop and tell the user. Don't switch companies yourself.
+1. **The right company is loaded.** The Proposal Tool shows the company you're signed in as. Check **Global Settings → Company Details** shows the user's company. If it shows another company, stop and tell the user. Don't switch companies yourself. After the user switches, reload the portal and reopen the Proposal Tool. If it still shows the old company, ask them to confirm the switch in the portal, or sign out and back in.
 2. **A preset exists** (**Global Settings → Presets**). Helper tables and variables live in a preset. If there's none, you can still build pages with built-in tokens, but bill comparisons and custom charts need a preset. Ask the user to create one or pick one.
 3. **A test proposal exists** (**Saved Proposals**). Ideally one complete (cash and loan, monthly usage, design image) and one sparse. If there's none, the builder's **Preview Template** and **Active Proposal → Custom** still render with the tool's built-in sample data. Say which figures you checked against sample data only.
 4. **Where you'll work.** A new template, or a duplicate of the team's template renamed as a draft. New presets only through **More actions → Save as new preset**.
@@ -20,9 +20,11 @@ These were confirmed in a live build (Dec 2026). If the screen differs, trust th
 - **Page frame:** every page has a fixed 20 px white padding. The HTML block is about 758 px wide in the builder and 760 px in Custom, and the page clips at about 1,000 px tall. A full-bleed color cover isn't possible: design covers to sit inside a white border, and keep content at least 16 px above the bottom of a 980 px block.
 - **Saving:** renaming a template saves itself. Grids, blocks, and HTML exist only in the open tab until you click the toolbar **Save**. Save after every page. A closed tab loses unsaved pages.
 - **Insert Variable:** the HTML block's **Advanced Setup** has a searchable **Insert Variable** list (about 300 tokens with labels, grouped by Customer, Project, Settings, Calculations, financing2, and so on). It works even with no preset. Use it to confirm every path before writing HTML. A path that isn't in the list will most likely stay literal.
-- **Round to whole numbers:** a checkbox on the HTML block. It shows money without cents and leaves rates and percentages alone. Use it for money-heavy pages instead of building rounding helpers.
+- **Round to whole numbers:** a checkbox on the HTML block (with a sub-option, **Include rates & percentages**). It rounds native money variables only, including a loan payment ($247.26 shows as $247). It does **not** round table cells: round those in the table with `ROUND(x,0)`.
 - **Duplicates need renaming:** duplicating a page names it "Page 1 (Copy)". Rename pages to match their headline so the page list stays readable.
 - **The builder's AI panel** says it supports SVG charts. In raw HTML, SVG is stripped (see below). Trust the renderer, not the panel text.
+- **The builder canvas shows live data.** With a saved proposal active, the Template Builder canvas renders that proposal's figures, so it's a quick check before Custom. Only an account with no proposals falls back to sample data.
+- **Two PDF buttons, two different files.** **Save PDF to Portal** attaches a PDF to the project on every click: letter size, one high-resolution image per page, no selectable text, the 20 px frame visible as a margin. Export once per test. **Print / Save PDF** opens the browser print dialog, which blocks Chrome automation; ask the user to print one copy if the text-based PDF matters.
 
 ## Renderer rules
 
@@ -53,6 +55,8 @@ These were confirmed in a live build (Dec 2026). If the screen differs, trust th
   ```
 
   Confirm the design image token in Insert Variable or on a real proposal: it may not exist in sample data.
+- **A token that resolves isn't an image that loads.** `design.design_image_1` is the design *thumbnail*, appears only after a design is imported, and can point at a URL that fails (403 in one account, on the Standard Proposal too, which makes it an account or storage issue for Scanifly support). In Custom, check `img.naturalWidth > 0`, and check sharpness in the PDF before using it full-page.
+- **Empty text tokens need a fallback too.** An unfilled `settings.companyPhone` renders as nothing. Put the tokens in an absolutely positioned block with the page background, laid over a fallback sentence: when the tokens are empty the block collapses and the sentence shows. Write the lead-in so it reads with or without them.
 - **Flex children with text need `min-width:0`,** or long text runs past the page edge.
 
 ## Which variable paths to use
@@ -68,6 +72,9 @@ Confirm everything in Insert Variable, but start from these:
 | Cash price and savings | `calculations.upfrontCost`, `calculations.netSystemCost`, `calculations.netSavings`, `calculations.analysisYears` | See [formulas and tables](formulas-and-tables.md#bind-a-cash-loan-and-ppa-comparison) |
 | Loan figures | `financing2.calculations.*` | Gate on `financing2.calculations.financingType`. `calculations.loanPrincipal` fills in even on cash proposals |
 | Company name, phone, email | `settings.companyName`, `settings.companyPhone`, `settings.companyEmail` | Come from **Company Details** of the signed-in company. Fill those in, or type them into a single-company template |
+| Customer name and address | `customer.name`, `customer.address` | Empty when not entered; give them a fallback |
+| Annual usage | `customer.annualUsageKwh` | Matches Reports. With annual-only usage, `customer.monthlyUsage[i]` is an even split (1,667 × 12 = 20,004), so show annual totals from native tokens and use table cells only for bar heights |
+| Design image | `design.design_image_1` | A thumbnail; check that it loads (see Renderer rules) |
 
 ## Order of work
 
@@ -97,6 +104,9 @@ Use the user's own signed-in session. Never print page URLs (they can carry sess
 - **Getting HTML into the page.** In Claude Code, serve the local `proposal-build/` folder on `http://127.0.0.1` with `Access-Control-Allow-Origin` and `Access-Control-Allow-Private-Network: true` headers and `fetch` each page from the tab. That was more reliable than pasting long payloads. Without a local server, gzip plus base64 works but check the decoded length.
 - **Reading HTML back.** The Chrome tool blocks output containing `=` with quotes or URLs. Compare the page HTML to your local file inside the page and return only "match" or the first differing position, instead of returning the HTML.
 - **Paste a table.** Click the target cell, then dispatch a paste event on `document.activeElement` with a `DataTransfer` holding the TSV.
+- **Leave the grid before typing elsewhere.** Typing into the Variables search while a table cell is selected types into the cell. Press Escape and click outside the grid first.
+- **Verify saved HTML through the tool's own API** when possible: compare each page's saved HTML to your local file inside the page and return only "match" or the first difference. The Chrome tool can truncate long `innerText` output.
+- **Local server ports.** An earlier run's server may still hold the port. Pick an unused one and confirm it serves your folder before fetching.
 - **Formula support observed:** `ROUND`, `SUM(range)`, `MIN(a,b)`, `MAX(a,b)` with listed arguments, `IF`, `POW`, `CASHFLOW(year,"series")`, `$` absolute references, full variable paths. `MAX(range)` and `CEILING` returned `#ERROR`.
 
 ## Read page HTML
