@@ -20,7 +20,7 @@ Sidebar groups, labels, permissions, and available features can vary by deployme
 | Saved Proposals → Compare Proposals | Select two saved proposals and compare them. This compares separate saved proposals. The Reports financing comparison compares financing options within one proposal. |
 | Back to Scanifly | Return to the portal. |
 
-In Editor, **Use Preset** selects a utility from the preset library. **Use Manual** lets the proposal override the rate, inflation, and monthly service fee. The usage section can use an annual amount or detailed monthly values. Finance options support cash, loan, and lease/PPA. The first option is the main case. Read the displayed assumptions and determine which draft is open before using Generate Proposal.
+In Editor, usage comes in from the Scanifly project automatically, with **Simple** (annual) and **Advanced** (monthly) modes. **Use Preset** selects a utility from the preset library. **Use Manual** lets the proposal override the rate, inflation, and monthly service fee. The usage section can use an annual amount or detailed monthly values. Finance options support cash, loan, and lease/PPA. The first option is the main case. Read the displayed assumptions and determine which draft is open before using Generate Proposal.
 
 ## Build or update
 

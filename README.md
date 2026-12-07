@@ -27,7 +27,7 @@ Or inside a Claude Code session: `/plugin marketplace add scanifly-gtm/scanifly-
 npx skills add scanifly-gtm/scanifly-proposal-studio
 ```
 
-You need access to the Scanifly Proposal Tool to build in Scanifly. Without it, the skill can still write your brand file, a page plan, a design critique, and the page HTML.
+You need access to the Scanifly Proposal Tool, and a login that can see **Template Builder** under Global Settings (template-manage permission), to build in Scanifly. Without it, the skill can still write your brand file, a page plan, a design critique, and the page HTML.
 
 ## Get started
 

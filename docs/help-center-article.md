@@ -7,6 +7,7 @@ Scanifly Proposal Studio is a free skill for Claude, Anthropic's AI assistant. I
 ## What you need
 
 - Access to the Scanifly Proposal Tool. If you don't have it yet, contact your account manager.
+- A login that can see **Template Builder** under **Global Settings** in the Proposal Tool. If you don't see it, ask your account admin for permission to manage templates.
 - A Claude account (the web app, desktop app, or Claude Code).
 - Claude in Chrome, connected and signed in to Scanifly, if you want Claude to build the template inside Scanifly for you.
 - Your brand guidelines (or your logo, colors, and fonts) and, if you have one, your current proposal as a PDF.
