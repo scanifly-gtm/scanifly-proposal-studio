@@ -1,6 +1,6 @@
 # Scanifly Proposal Studio
 
-Build your solar proposal in the [Scanifly](https://scanifly.com) Proposal Tool with Claude, and make it look like your company instead of every other AI-generated proposal.
+Build your solar proposal in the [Scanifly](https://scanifly.com) Proposal Tool with Claude, and make it look like your company's brand instead of every other AI-generated proposal.
 
 Give Claude your brand guidelines and your current proposal. It writes a brand file, plans the pages around the homeowner's decision, builds the template, variables, and tables in your Scanifly account, then checks every page against design rules written for solar proposals: readable numbers, honest savings figures, your colors used with purpose, and none of the stock-sunset, four-icon-tile, "Your Solar Journey" look.
 
