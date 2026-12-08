@@ -60,3 +60,13 @@ Print / Save PDF output (it calls `window.print()`, the browser print dialog); a
 ## Recommended order
 
 `clarify` (page 7 lead-in) → re-export one PDF → `harden` (long names, a loading design image on a production account) → `polish` (empty lower halves on pages 4, 6, 7 from the earlier critique).
+
+## Production rebuild (Dec 8, 2026)
+
+Rebuilt in a production account as "Studio Test · Kestrel & Pine" and checked against Reports on both proposals. Two fixes came out of it, both now in this folder:
+
+- **Credit bar.** `kpBill.C2` and `C5` scaled against the larger of the bill and the displayed amount, so a $30 credit drew a 78% bar. They now scale against the bill without solar and cap at 100.
+- **Page 7 contact block.** The overlay now spans the full width (`left:0;right:0`), so the fallback sentence no longer shows beside the phone number.
+
+Fonts, page size, the loan and credit branches, and every figure matched. Save PDF to Portal worked; Print / Save PDF wasn't tested (its dialog blocks browser automation).
+

@@ -1,8 +1,8 @@
 Item	Value	Bar %
-Bill without solar, year 1 (whole dollars)	=ROUND(CASHFLOW(1,"costWithoutSolar"),0)	=ROUND(B2/MAX(B2,B7,1)*100,1)
+Bill without solar, year 1 (whole dollars)	=ROUND(CASHFLOW(1,"costWithoutSolar"),0)	=MIN(ROUND(B2/MAX(B2,1)*100,1),100)
 With-solar utility charges before export credit (whole dollars)	=ROUND(CASHFLOW(1,"utilityBillWithSolar"),0)	
 Export credit, year 1 (whole dollars)	=ROUND(CASHFLOW(1,"netMeteringCredit"),0)	
-Bill with solar, year 1 (after credit, signed)	=B3-B4	=ROUND(MAX(B5,0)/MAX(B2,B7,1)*100,1)
+Bill with solar, year 1 (after credit, signed)	=B3-B4	=MIN(ROUND(MAX(B5,0)/MAX(B2,1)*100,1),100)
 Difference, year 1	=B2-B5	
 Bill with solar, absolute value for display	=MAX(B5,0-B5)	
 Sign flag (bill or credit)	=IF(B5<0,"credit","bill")	

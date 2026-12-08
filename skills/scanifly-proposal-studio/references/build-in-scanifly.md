@@ -25,6 +25,13 @@ These were confirmed in a live build (Dec 2026). If the screen differs, trust th
 - **Duplicates need renaming:** duplicating a page names it "Page 1 (Copy)". Rename pages to match their headline so the page list stays readable.
 - **The builder's AI panel** says it supports SVG charts. In raw HTML, SVG is stripped (see below). Trust the renderer, not the panel text.
 - **The builder canvas shows live data.** With a saved proposal active, the Template Builder canvas renders that proposal's figures, so it's a quick check before Custom. Only an account with no proposals falls back to sample data.
+- **Builder tabs.** The HTML block's editor has an **AI Page Generator** tab next to Advanced Setup. It needs the account's own OpenAI key; without one, use Raw Code Override.
+- **Preview and Edit Mode.** **Preview Template** swaps the canvas for a read-only view; the **Edit Mode** button at top right brings the builder back.
+- **Renaming a page** is an inline field in the page dropdown. It commits only with the ✓ button next to the field; pressing Enter does not. Rename one page at a time and re-read the list before the next, because the list order can change under you.
+- **Duplicate** inserts the copy right after the original, so later page numbers shift by one.
+- **Opening a saved proposal loads its preset.** **Load Proposal** makes that proposal's preset the active one. Note the active preset before you test, and load it back when you finish.
+- **Templates are saved on the server.** The Presets page may say templates stay "on this device"; that text is stale. A saved template shows for every user of the company.
+- **Save PDF to Portal takes about 15 seconds.** Wait for the confirmation before clicking again, or you get two copies.
 - **Two PDF buttons, two different files.** **Save PDF to Portal** attaches a PDF to the project on every click: letter size, one high-resolution image per page, no selectable text, the 20 px frame visible as a margin. Export once per test. **Print / Save PDF** opens the browser print dialog, which blocks Chrome automation; ask the user to print one copy if the text-based PDF matters.
 
 ## Renderer rules
@@ -58,7 +65,7 @@ These were confirmed in a live build (Dec 2026). If the screen differs, trust th
   Confirm the design image token in Insert Variable or on a real proposal: it may not exist in sample data.
 - **The design image is small.** `design.design_image_1` is about 400 × 400 px. Don't stretch it across a full-width spot; keep it at roughly its own size, or use a larger image from the Media Library.
 - **A token that resolves isn't an image that loads.** `design.design_image_1` is the design *thumbnail*, appears only after a design is imported, and can point at a URL that fails (403 in one account, on the Standard Proposal too, which makes it an account or storage issue for Scanifly support). In Custom, check `img.naturalWidth > 0`, and check sharpness in the PDF before using it full-page.
-- **Empty text tokens need a fallback too.** An unfilled `settings.companyPhone` renders as nothing. Put the tokens in an absolutely positioned block with the page background, laid over a fallback sentence: when the tokens are empty the block collapses and the sentence shows. Write the lead-in so it reads with or without them.
+- **Empty text tokens need a fallback too.** An unfilled `settings.companyPhone` renders as nothing. Put the tokens in an absolutely positioned block with the page background (`position:absolute;top:0;left:0;right:0`), laid over a fallback sentence: when the tokens are empty the block collapses and the sentence shows. Set both `left:0` and `right:0`: a block sized to its text leaves the end of the fallback sentence showing beside a short phone number. Write the lead-in so it reads with or without them.
 - **Flex children with text need `min-width:0`,** or long text runs past the page edge.
 
 ## Which variable paths to use
@@ -105,6 +112,7 @@ Use the user's own signed-in session. Never print page URLs (they can carry sess
   `const t=[...document.querySelectorAll('textarea')].pop(); Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(t, html); ['input','change','blur'].forEach(e=>t.dispatchEvent(new Event(e,{bubbles:true})))`. Before overwriting, check that the current HTML contains the expected page title.
 - **Getting HTML into the page.** Fetching from a local server can hang on Chrome's local-network permission prompt; if it doesn't answer within a few seconds, put the page HTML directly into the script instead (gzip plus base64 for long pages). In Claude Code you can try serving the local `proposal-build/` folder on `http://127.0.0.1` with `Access-Control-Allow-Origin` and `Access-Control-Allow-Private-Network: true` headers and `fetch` each page from the tab. That was more reliable than pasting long payloads. Without a local server, gzip plus base64 works but check the decoded length.
 - **Reading HTML back.** The Chrome tool blocks output containing `=` with quotes or URLs. Compare the page HTML to your local file inside the page and return only "match" or the first differing position, instead of returning the HTML.
+- **Check what landed.** After setting the HTML, hash the textarea value (SHA-256 with `crypto.subtle`) and compare it with the local file's hash. If you build a page in the script by filling in placeholders, use markers that can't appear in HTML, like `%N%`: replacing `#` once broke every color code on a chart page in one test.
 - **Paste a table.** Click the target cell, then dispatch a paste event on `document.activeElement` with a `DataTransfer` holding the TSV.
 - **Password manager pop-ups.** After typing in a field, a password manager's inline menu can block clicks, screenshots, and scripts. Move focus to another part of the page to clear it.
 - **Leave the grid before typing elsewhere.** Typing into the Variables search while a table cell is selected types into the cell. Press Escape and click outside the grid first.

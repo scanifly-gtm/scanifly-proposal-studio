@@ -73,6 +73,8 @@ Bind the customer-facing bill to the reconciled result for the selected tariff a
 | B8 | `=IF(B5<0,"credit","bill")` | Drives the wording through `if(style())` |
 | B9 | `=MAX(B5,0)` | Bar width basis, never negative |
 
+Scale bars against the bill without solar, not against the larger of the two values: `=MIN(ROUND(MAX(B5,0)/MAX(B2,1)*100,1),100)`. Scaling against `MAX(B2,B7)` makes a credit look like a bill (a $30 credit drew a 78% bar in one production test). A credit gets a zero-width bar and its own wording.
+
 On the page, set `--sign:{{table.B8}}` on a wrapper and show "−$B7 credit" or "$B7" with `if(style(--sign: credit))`. Round display cells in the table (`ROUND(x,0)`) and compute differences from the rounded cells so the page adds up: the block's **Round to whole numbers** checkbox doesn't touch table cells, and a 2-decimal cell like 1293.60 renders as `1,293.6`.
 
 ### Configure and verify tiered utility profiles
