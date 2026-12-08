@@ -58,12 +58,13 @@ These were confirmed in a live build (Dec 2026). If the screen differs, trust th
   ```html
   <div style="position:relative;height:360px;background:#D9D6CF;display:flex;align-items:center;justify-content:center">
     <span style="font-size:14px;color:#1D2433">Roof layout pending your final design</span>
-    <img src="{{design.design_image_1}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+    <img src="{{design.design_image_1}}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain">
   </div>
   ```
 
   Confirm the design image token in Insert Variable or on a real proposal: it may not exist in sample data.
 - **The design image is small.** `design.design_image_1` is about 400 × 400 px. Don't stretch it across a full-width spot; keep it at roughly its own size, or use a larger image from the Media Library.
+- **Don't crop it, and don't make it the cover hero.** The thumbnail is square and its framing varies by project: on some designs the array sits in a corner next to a road or trees. Show the whole square with `object-fit:contain` in a square frame at 400 px or less. `object-fit:cover` in a non-square box cuts off panels. It is the only design image the Proposal Tool exposes (no full-size version), so a cover built around it looks soft and badly framed on many projects. Lead the cover with type and the key numbers, and put the design image on the system page.
 - **A token that resolves isn't an image that loads.** `design.design_image_1` is the design *thumbnail*, appears only after a design is imported, and can point at a URL that fails (403 in one account, on the Standard Proposal too, which makes it an account or storage issue for Scanifly support). In Custom, check `img.naturalWidth > 0`, and check sharpness in the PDF before using it full-page.
 - **Empty text tokens need a fallback too.** An unfilled `settings.companyPhone` renders as nothing. Put the tokens in an absolutely positioned block with the page background (`position:absolute;top:0;left:0;right:0`), laid over a fallback sentence: when the tokens are empty the block collapses and the sentence shows. Set both `left:0` and `right:0`: a block sized to its text leaves the end of the fallback sentence showing beside a short phone number. Write the lead-in so it reads with or without them.
 - **Flex children with text need `min-width:0`,** or long text runs past the page edge.

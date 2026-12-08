@@ -59,6 +59,7 @@ The test for the whole proposal: **if you covered the logo, could this belong to
 - A colored bar down one side of a rounded card (the side-tab). Use a full border, a tinted field, or nothing.
 - The ghost card: a hairline border and a wide soft shadow on every card. Pick one elevation method, and most proposals need none.
 - Pills and large radii on everything. One radius, used consistently. Pills only for small labels.
+- A cover headline that sounds good and doesn't hold up when read literally ("Your home, powered by your roof"). Say the plain thing ("Your home, powered by the sun").
 - Brand confetti: every brand color used on every page in equal amounts. Colors need roles.
 - Hard offset shadows (`4px 4px 0`) unless the brand really is that style.
 - **Ban:** emoji or Unicode symbols (☀️ ⚡ ✓ ★) standing in for icons.

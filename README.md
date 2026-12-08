@@ -75,6 +75,8 @@ In Claude Code you can also type the command directly: `/scanifly-proposal-studi
 
 [examples/kestrel-and-pine](examples/kestrel-and-pine) shows every step for a made-up installer: the brand file, the page plan, the seven pages, the helper tables, and the audit (18/20 against two test proposals).
 
+[examples/copperline-solar](examples/copperline-solar) is a second made-up installer with a different look (light, rounded, type-led). It has six pages, reuses the same helper tables, and includes notes on what changed after review.
+
 ## Check a page yourself
 
 The skill includes a page checker you can run on any template HTML:
