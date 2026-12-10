@@ -23,11 +23,12 @@ Label anything you inferred rather than read ("inferred from the current proposa
 At most three questions per round, and wait for at least one real answer before writing. Never ask about something already supplied. Good questions:
 
 1. How is the proposal usually seen: presented on a tablet during the appointment, emailed as a PDF, printed, or all three?
-2. Which financing options do you offer most (cash, loan, lease, PPA), and which lenders or providers?
-3. What proof do you actually have that we can use: approved customer quotes, review rating and source, certifications, years in business, workmanship warranty? What should we never claim?
-4. Is there anything in your current proposal the team loves and wants kept, or anything they hate?
-5. Do you want to refine your current look or redesign it?
-6. Are there disclosures or legal language your state or lender requires on the proposal?
+2. Which financing options do you offer most (cash, loan, lease, PPA), and which lenders or providers? How should they be laid out: one featured option, or every option side by side? Should the lender's logo and program names show?
+3. Do you want an equipment page (maker, model, quantity, warranty, and a spec-sheet image for each component)? Which photos, videos, badges, and app screens do you have, and what should happen to slots with nothing real?
+4. What proof do you actually have that we can use: approved customer quotes, review rating and source, certifications, years in business, workmanship warranty? What should we never claim?
+5. Is there anything in your current proposal the team loves and wants kept, or anything they hate?
+6. Do you want to refine your current look or redesign it?
+7. Are there disclosures or legal language your state or lender requires on the proposal?
 
 Don't ask about colors or fonts when a brand guide was supplied. If no brand guide exists, ask for the logo file and whether there's a color the team always uses. Derive the rest and say so.
 

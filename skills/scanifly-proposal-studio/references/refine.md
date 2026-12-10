@@ -101,4 +101,5 @@ Fit the proposal to how it's seen.
 - **Tablet in Present:** each page makes one point fast; numbers readable at arm's length; nothing that only works when printed.
 - **Printed PDF:** grayscale-safe charts, legal footnote sizes, image resolution, margins that survive home printers (keep content about 0.4 in from the edge).
 - **Landscape pages:** use for wide comparisons and cash flow tables. Keep the frame consistent with portrait pages and check the orientation in the assembled PDF.
-- **Web proposal:** if the user wants an interactive web page, keep the brand file and page plan, and treat it as a separate build outside the Proposal Tool.
+- **Web proposal view:** Scanifly's share link shows these same pages, scaled down to fit the screen, with no scripts. Check every page there first: see [web-view](web-view.md).
+- **Custom interactive page:** if the user wants sliders, toggles, or a live 3D viewer, keep the brand file and page plan, and treat it as a separate build outside the Proposal Tool.

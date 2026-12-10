@@ -13,6 +13,16 @@ Answer these from the brand file and the request. Ask only what you can't infer,
 
 Write a one-line job statement: "Help [reader] decide [decision] by showing [evidence], then [next step]."
 
+## 1b. Ask what goes in
+
+Ask these in one message unless the brand file or request already answers them. They change the page list, so settle them before ordering pages.
+
+- **Financing layout.** Which options does the rep usually quote (cash, one or more loans, lease, PPA)? Should the page feature one option, or put cash and every loan side by side? Should loan cards show the lender's logo and program name (for example a bank's 10-, 20- and 30-year programs)? Default when unsure: a side-by-side options page, one card per option, with the lender logo on each loan card. The Proposal Tool holds up to three options per proposal (main, `financing2`, `financing3`).
+- **Equipment page.** Include a page that names each major component, who makes it, the quantity, and the manufacturer warranty? Installers who sell on trust (Good Faith Energy said this on a Dec 2026 webinar) want homeowners to know their panels, inverters, battery, and racking so they know their warranties. Default: yes, one card per component with a spec-sheet style image. Turn off any price columns in equipment tables unless the user wants part prices shown.
+- **Media.** What do they have: install and crew photos, a welcome or company video, review rating and source, certification badges, app or portal screenshots, product photos? For each slot with nothing real, ask: leave it out, use a neutral graphic, or (demo only) generate finished-looking content. AI-generated install photos work well for demos; label them as such to the user and keep them away from real customer claims.
+
+Record the answers in the brand file under company truth so later commands don't ask again.
+
 ## 2. Order the pages
 
 Start with the evidence that answers the biggest hesitation. A sensible default for one residential design:
@@ -22,7 +32,7 @@ Start with the evidence that answers the biggest hesitation. A sensible default 
 3. **Energy.** Production against usage by month on one kWh scale.
 4. **Your bill.** First-year utility bill without and with solar, same period, same units.
 5. **Your options.** Cash, loan, PPA, or packages, compared on aligned rows.
-6. **Equipment and warranty.** What's on the roof and who stands behind it.
+6. **Equipment and warranty.** What's on the roof, who makes it, and who stands behind it. One card per component: maker, model, quantity, warranty, spec-sheet image.
 7. **Next steps.** What happens after yes, who to call, and any real deadline.
 
 Move economics forward when the payment choice is the main decision. Add a storage page when backup is a goal. Cut any page whose question nobody asked. A seven-page proposal that gets read beats a twenty-page one that gets skimmed. See [page patterns](page-patterns.md) for storage, commercial, and multi-option sequences.

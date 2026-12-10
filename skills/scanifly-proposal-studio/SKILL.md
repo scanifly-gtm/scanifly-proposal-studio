@@ -18,8 +18,9 @@ Three principles run through every command:
 
 1. **Look for the brand file.** Check the conversation, the project files, and the working folder for `proposal-brand.md`. If it exists, read it before anything else. Its rules override the defaults in this skill, except the bans marked as bans in [anti-patterns](references/anti-patterns.md).
 2. **No brand file yet?** Run `teach` first unless the user only wants a quick critique. Ask for, in one message: brand guidelines (PDF, link, or just logo, colors, and fonts), their current proposal (PDF or screenshots), and who usually reads it. Work with whatever arrives. A logo and one current proposal are enough to start.
-3. **Pick the command.** If the user named one, run it. If not, read the request and pick from the table. If the request is vague ("make my proposal better"), show the short menu below with a one-line recommendation and wait. Never run a build or a shared-settings change without the user asking for it.
-4. **Load only what the command needs.** Each command lists its references. Read [craft floor](references/craft-floor.md) and [anti-patterns](references/anti-patterns.md) before writing or editing any page HTML.
+3. **Ask what goes in before planning pages.** Unless the brand file or the request already answers them, ask three things in one message: how financing options should be laid out (one featured option, or cash and every loan side by side, and whether the lender's logo and program names appear), whether to include an equipment page (manufacturer, model, quantity, warranty, and a spec-sheet image for panels, inverters, racking, and battery), and what media to use (their own install and crew photos, a welcome video link, review badges, app screens). For a demo or made-up company, also ask whether to fill media slots with finished-looking invented content. See [shape](references/shape.md#1b-ask-what-goes-in).
+4. **Pick the command.** If the user named one, run it. If not, read the request and pick from the table. If the request is vague ("make my proposal better"), show the short menu below with a one-line recommendation and wait. Never run a build or a shared-settings change without the user asking for it.
+5. **Load only what the command needs.** Each command lists its references. Read [craft floor](references/craft-floor.md) and [anti-patterns](references/anti-patterns.md) before writing or editing any page HTML.
 
 ## Commands
 
@@ -38,7 +39,7 @@ Three principles run through every command:
 | | `typeset` / `colorize` / `layout` | Fix type, color roles, or spacing and hierarchy | [refine](references/refine.md#typeset) |
 | | `clarify` | Rewrite headlines, labels, and fallbacks in plain homeowner language | [refine](references/refine.md#clarify) |
 | | `harden` | Missing data, long names, other financing options, other designs | [refine](references/refine.md#harden) |
-| | `adapt` | Fit to Present on a tablet, a printed PDF, landscape pages, or a web page | [refine](references/refine.md#adapt) |
+| | `adapt` | Fit to Present on a tablet, a printed PDF, landscape pages, or the web proposal view | [refine](references/refine.md#adapt), [web-view](references/web-view.md) |
 
 Menu for a vague request (keep it this short):
 
@@ -68,7 +69,7 @@ Typical sequences:
 - **Shared settings need a yes.** **Update preset**, **Load**, deleting anything, and editing a template other reps use change what the whole team sees. Name the preset or template and get the user's explicit OK first. Creating a new template, a copied preset, or a test draft is fine.
 - **Build on a copy first.** For a redesign, duplicate the template and work on the copy. Test with a saved test proposal, not a live customer's draft.
 - **Homeowner privacy.** Use a test proposal or the user's chosen sample. Don't paste a homeowner's name, address, usage, or bill into anything outside Scanifly.
-- **No invented proof.** Testimonials, review scores, years in business, install counts, certifications, warranty terms, and awards appear only if the user supplied them. If a page needs proof the company doesn't have, leave the space for something true (the design image, a crew photo, a plain warranty table) instead of filling it.
+- **No invented proof.** Testimonials, review scores, years in business, install counts, certifications, warranty terms, and awards appear only if the user supplied them. If a page needs proof the company doesn't have, leave the space for something true (the design image, a crew photo, a plain warranty table) instead of filling it. The one exception is a demo or fictitious company where the user asks for made-up media: then fill every slot so the proposal looks finished (real-looking photos, a video thumbnail, badges, a review card, app screens), never print "dummy" or "placeholder" on the page, and tell the user which items are invented so they come out before anything goes to a real homeowner.
 - **Secrets stay out.** Never print portal session tokens, API keys, or signed URLs, and keep them out of template HTML.
 - **Say what you didn't check.** When you finish, list what you verified and what you could not (PDF export, another financing option, production data).
 
