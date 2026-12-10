@@ -77,6 +77,8 @@ In Claude Code you can also type the command directly: `/scanifly-proposal-studi
 
 [examples/copperline-solar](examples/copperline-solar) is a second made-up installer with a different look (light, rounded, type-led). It has six pages, reuses the same helper tables, and includes notes on what changed after review.
 
+[examples/ashgrove-solar](examples/ashgrove-solar) follows a real installer's 14-page landscape proposal page for page: payment options with cash and two lender loans side by side, an equipment page with spec-sheet drawings, a cumulative cost chart, and finished-looking demo photos and media.
+
 ## Check a page yourself
 
 The skill includes a page checker you can run on any template HTML:

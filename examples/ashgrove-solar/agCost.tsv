@@ -1,0 +1,7 @@
+Year	Utility cost, no solar (cumulative $)	Solar cost (cumulative $)	Chart max $	Savings so far $	Utility bar %	Solar bar %	Utility label $k	Solar label $k		Utility bill, year 1	Utility yearly increase
+1	=(POW(1+$L$2,A2)-1)/$L$2*$K$2	=B2-CASHFLOW(A2,"cumulativeSavings")	=MAX($B$7,$C$7,1)	=B2-C2	=ROUND(B2/$D$2*88,1)	=ROUND(C2/$D$2*88,1)	=ROUND(B2/1000,0)	=ROUND(C2/1000,0)		=CASHFLOW(1,"costWithoutSolar")	=MAX(POW(MAX(CASHFLOW(25,"costWithoutSolar"),1)/MAX(K2,1),1/24)-1,0.0001)
+5	=(POW(1+$L$2,A3)-1)/$L$2*$K$2	=B3-CASHFLOW(A3,"cumulativeSavings")		=B3-C3	=ROUND(B3/$D$2*88,1)	=ROUND(C3/$D$2*88,1)	=ROUND(B3/1000,0)	=ROUND(C3/1000,0)			
+10	=(POW(1+$L$2,A4)-1)/$L$2*$K$2	=B4-CASHFLOW(A4,"cumulativeSavings")		=B4-C4	=ROUND(B4/$D$2*88,1)	=ROUND(C4/$D$2*88,1)	=ROUND(B4/1000,0)	=ROUND(C4/1000,0)			
+15	=(POW(1+$L$2,A5)-1)/$L$2*$K$2	=B5-CASHFLOW(A5,"cumulativeSavings")		=B5-C5	=ROUND(B5/$D$2*88,1)	=ROUND(C5/$D$2*88,1)	=ROUND(B5/1000,0)	=ROUND(C5/1000,0)			
+20	=(POW(1+$L$2,A6)-1)/$L$2*$K$2	=B6-CASHFLOW(A6,"cumulativeSavings")		=B6-C6	=ROUND(B6/$D$2*88,1)	=ROUND(C6/$D$2*88,1)	=ROUND(B6/1000,0)	=ROUND(C6/1000,0)			
+25	=(POW(1+$L$2,A7)-1)/$L$2*$K$2	=B7-CASHFLOW(A7,"cumulativeSavings")		=B7-C7	=ROUND(B7/$D$2*88,1)	=ROUND(C7/$D$2*88,1)	=ROUND(B7/1000,0)	=ROUND(C7/1000,0)			
